@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#08070a">
+    <title>Y pa terminar el año…</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tipografías disponibles para las cartas (puedes añadir más aquí) -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600&family=Special+Elite&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cartas.css">
+    <link rel="stylesheet" href="css/plantillas.css">
+</head>
+<body>
+
+    <!-- Ambiente de fondo (etapas 1 y 2) -->
+    <div class="luz-ambiente luz-a"></div>
+    <div class="luz-ambiente luz-b"></div>
+
+    <!-- Anillos giratorios con texto: detalle de la portada -->
+    <svg class="anillos" viewBox="0 0 800 800" aria-hidden="true">
+        <defs>
+            <path id="trazo-texto" d="M400,400 m-322,0 a322,322 0 1,1 644,0 a322,322 0 1,1 -644,0"/>
+        </defs>
+        <g class="anillo a1">
+            <circle cx="400" cy="400" r="392"/>
+            <circle cx="400" cy="400" r="384" class="marcas"/>
+        </g>
+        <g class="anillo a2">
+            <text><textPath href="#trazo-texto" textLength="2000" lengthAdjust="spacing">YO POR QUE HAGO ESTO? ✦ NI IDEA JAJAJAJA ✦ YO POR QUE HAGO ESTO? ✦ NI IDEA JAJAJAJA  ✦</textPath></text>
+        </g>
+        <g class="anillo a3">
+            <circle cx="400" cy="400" r="270" class="punteado"/>
+            <path d="M400 124 l8 12 h-16z M676 400 l-12 8 v-16z M400 676 l-8 -12 h16z M124 400 l12 -8 v16z" class="rombo"/>
+        </g>
+        <g class="anillo a4">
+            <circle cx="400" cy="400" r="215" class="marcas fina"/>
+        </g>
+    </svg>
+
+    <canvas id="canvas-fondo" aria-hidden="true"></canvas>
+    <div class="luz-cursor" aria-hidden="true"></div>
+    <div class="grano-global" aria-hidden="true"></div>
+
+    <main id="app">
+
+        <!-- ETAPA 1: NOMBRE -->
+        <section id="pantalla-nombre" class="pantalla activa" aria-labelledby="titulo-nombre">
+            <div class="tarjeta" id="tarjeta-nombre">
+                <span class="destello-icono" aria-hidden="true">✦</span>
+                <h1 id="titulo-nombre" class="titulo">Y pa terminar el año</h1>
+                <p class="subtitulo">Necesito saber quién eres.</p>
+
+                <form id="form-nombre" novalidate autocomplete="off">
+                    <div class="campo">
+                        <input id="input-nombre" type="text" name="nombre" placeholder="Tu nombre"
+                               maxlength="40" autocapitalize="words" spellcheck="false"
+                               aria-describedby="error-nombre" aria-label="Tu nombre">
+                        <span class="campo-linea"></span>
+                    </div>
+                    <p id="error-nombre" class="mensaje-error" role="alert" aria-live="assertive"></p>
+                    <button type="submit" class="btn btn-principal" id="btn-nombre">
+                        <span class="btn-texto">Continuar</span>
+                        <span class="btn-cargando" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ETAPA 2: CONTRASEÑA + PISTA -->
+        <section id="pantalla-password" class="pantalla" aria-labelledby="saludo">
+            <div class="tarjeta" id="tarjeta-password">
+                <span class="destello-icono" aria-hidden="true">✦</span>
+                <h1 id="saludo" class="titulo">Buena esa</h1>
+                <p class="subtitulo">Tengo un mensaje pero q gracia tiene si no confirmo quien lo va a leer?</p>
+
+                <div class="pista" aria-live="polite">
+                    <span class="pista-etiqueta">La pista es:</span>
+                    <p id="pista-texto"></p>
+                </div>
+
+                <form id="form-password" novalidate autocomplete="off">
+                    <div class="campo campo-pass">
+                        <input id="input-password" type="password" name="clave" placeholder="Escribe la contraseña"
+                               maxlength="60" autocomplete="off" spellcheck="false"
+                               aria-describedby="error-password" aria-label="Contraseña">
+                        <button type="button" id="btn-ver" class="btn-ojo" aria-label="Mostrar contraseña" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>
+                                <line class="ojo-tachado" x1="3" y1="3" x2="21" y2="21"/>
+                            </svg>
+                        </button>
+                        <span class="campo-linea"></span>
+                    </div>
+                    <p id="error-password" class="mensaje-error" role="alert" aria-live="assertive"></p>
+
+                    <div class="acciones">
+                        <button type="submit" class="btn btn-principal" id="btn-password">
+                            <span class="btn-texto">Desbloquear</span>
+                            <span class="btn-cargando" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="btn btn-fantasma" id="btn-volver">← Volver</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ETAPA 3: CARTA (se construye por JavaScript solo tras verificar) -->
+        <section id="pantalla-carta" class="pantalla" aria-live="polite">
+            <div id="carta-root"></div>
+        </section>
+    </main>
+
+    <!-- Transición cinematográfica -->
+    <div id="transicion" aria-hidden="true"></div>
+
+    <!-- Visor de fotografías -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de fotografías">
+        <button type="button" class="lb-cerrar" aria-label="Cerrar visor">✕</button>
+        <button type="button" class="lb-nav lb-prev" aria-label="Fotografía anterior">‹</button>
+        <figure class="lb-fig">
+            <img alt="">
+            <figcaption></figcaption>
+        </figure>
+        <button type="button" class="lb-nav lb-next" aria-label="Fotografía siguiente">›</button>
+        <div class="lb-contador" aria-live="polite"></div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;background:#08070a;font-family:sans-serif;padding:24px;text-align:center">Esta experiencia necesita JavaScript activado.</p></noscript>
+
+    <!-- Orden importante: datos → efectos → plantillas → lógica principal -->
+    <script src="js/usuarios.js"></script>
+    <script src="js/animaciones.js"></script>
+    <script src="js/plantillas.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
